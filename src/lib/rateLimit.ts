@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 
@@ -7,7 +7,7 @@ import { Redis } from "@upstash/redis";
  * The Anthropic Console spend limit is the hard backstop; these caps spread the budget
  * across the month and stop any one visitor from draining it.
  *
- * Privacy: Redis holds only a salted hash of the visitor's IP and a counter, and every
+ * Privacy: Redis holds only a keyed hash (HMAC) of the visitor's IP and a counter, and every
  * key expires with its window. No reflection content is ever stored.
  */
 const VISITOR_LIMIT = 8; // AI calls per visitor per hour
@@ -29,9 +29,14 @@ const dailyLimiter = redis
   ? new Ratelimit({ redis, prefix: "introspect:daily", limiter: Ratelimit.fixedWindow(DAILY_LIMIT, "1 d"), ...common })
   : null;
 
+// The IP hash is keyed with a secret that never reaches Redis, so stored keys can't be reversed
+// by brute-forcing the IPv4 space. A dedicated RATE_LIMIT_SECRET is preferred; the server-only
+// Anthropic key is a fallback that Upstash never sees.
+const HASH_SECRET = process.env.RATE_LIMIT_SECRET || process.env.ANTHROPIC_API_KEY || "local-dev";
+
 function visitorKey(req: Request): string {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous";
-  return createHash("sha256").update(`introspect:${ip}`).digest("hex").slice(0, 32);
+  return createHmac("sha256", HASH_SECRET).update(ip).digest("hex").slice(0, 32);
 }
 
 // Local dev without Redis: simple in-memory stand-in so the flow still behaves the same.

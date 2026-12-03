@@ -22,14 +22,14 @@ export default function PrivacyPage() {
 
         <p className={styles.lede}>
           Introspect is a design prototype for self-reflection. It doesn&apos;t have accounts, doesn&apos;t keep a
-          database of what you write, and forgets your reflections when you close the tab.
+          database of what you write, and only holds your reflections in your browser tab.
         </p>
 
         <section>
           <h2 className="display">The short version</h2>
           <ul>
-            <li>No accounts, sign-ups, cookies, ads, or analytics.</li>
-            <li>Your reflections stay in your browser tab and are cleared when you close it.</li>
+            <li>No accounts, sign-ups, cookies, ads, or analytics tools.</li>
+            <li>Introspect never saves your reflections to a server. They stay in your browser tab.</li>
             <li>To write each insight, your words are sent to Anthropic&apos;s Claude API.</li>
             <li>The site&apos;s logs never contain what you write.</li>
             <li>Please don&apos;t include names or other details that identify you or anyone else.</li>
@@ -40,8 +40,9 @@ export default function PrivacyPage() {
           <h2 className="display">What happens to what you write</h2>
           <p>
             <strong>On your device.</strong> Your reflections, insights, and history are kept in your browser&apos;s
-            session storage for this tab only. Reloading the page keeps them; closing the tab deletes them. Nothing
-            is saved to a server, and other visitors can never see them.
+            session storage for this tab only. Reloading the page keeps them, and closing the tab normally clears
+            them, though some browsers can bring them back if you reopen or duplicate the tab. Introspect never saves
+            them to its own server, and other visitors can never see them.
           </p>
           <p>
             <strong>To generate an insight.</strong> When you tap Reflect or Dig deeper, the text of that reflection
@@ -68,8 +69,8 @@ export default function PrivacyPage() {
           <h2 className="display">Technical data</h2>
           <p>
             <strong>Usage limits.</strong> To keep this free prototype running, the number of requests from each
-            visitor is limited. This uses a one-way scrambled (hashed) version of your IP address and a counter,
-            stored briefly with{" "}
+            visitor is limited. This uses a counter and a coded version of your IP address (a hash keyed with a
+            secret, so it can&apos;t be turned back into your IP), stored briefly with{" "}
             <a href="https://upstash.com/privacy" target="_blank" rel="noopener noreferrer">
               Upstash
             </a>{" "}
