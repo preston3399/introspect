@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { EMOTIONS, EMOTION_LABEL, type Emotion, type Entry } from "@/lib/types";
 import styles from "./HistoryDrawer.module.css";
@@ -87,7 +88,12 @@ export function HistoryDrawer({ open, entries, activeEntryId, onSelect, onClose 
               </button>
             </header>
 
-            <p className={styles.sessionNote}>Kept in this tab only. Closing it clears them.</p>
+            <p className={styles.sessionNote}>
+              Kept in this tab only. Closing it clears them.{" "}
+              <Link href="/privacy" className={styles.privacyLink}>
+                Privacy
+              </Link>
+            </p>
 
             <div className={styles.chips} role="group" aria-label="Filter by emotion">
               <button

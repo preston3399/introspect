@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Orb } from "@/components/Orb/Orb";
 import { InputBar } from "@/components/InputBar/InputBar";
@@ -94,6 +95,10 @@ export function Composer({ onReflect }: ComposerProps) {
         />
 
         <PillButton onClick={submit}>Reflect</PillButton>
+
+        <Link href="/privacy" className={styles.privacyLink}>
+          Privacy
+        </Link>
       </div>
     </div>
   );

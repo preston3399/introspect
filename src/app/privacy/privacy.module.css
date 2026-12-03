@@ -1,0 +1,97 @@
+/* The app shell locks page scrolling, so this page scrolls inside its own container. */
+.page {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  padding: calc(var(--safe-top) + 28px) calc(var(--safe-right) + var(--gutter))
+    calc(var(--safe-bottom) + 56px) calc(var(--safe-left) + var(--gutter));
+}
+
+.column {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 28px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.back:hover,
+.back:focus-visible {
+  color: var(--bone);
+}
+
+.title {
+  font-size: clamp(32px, 8vw, 44px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--bone);
+}
+
+.updated {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.lede {
+  margin: 24px 0 8px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.column section {
+  margin-top: 36px;
+}
+
+.column h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.column p {
+  margin-top: 12px;
+  color: #d6d6da;
+}
+
+.column strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.column ul {
+  padding-left: 20px;
+  color: #d6d6da;
+}
+
+.column li + li {
+  margin-top: 6px;
+}
+
+.column li::marker {
+  color: var(--accent);
+}
+
+.column a:not(.back) {
+  color: var(--bone);
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(240, 230, 210, 0.45);
+}
+
+.column a:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

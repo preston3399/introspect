@@ -63,8 +63,29 @@
   flex-direction: column;
   align-items: center;
   gap: 24px;
-  /* 44px matches the mockup; on phones with a home indicator, clear it by 16px instead of stacking both. */
-  padding: 0 27px max(44px, calc(var(--safe-bottom) + 16px));
+  /* 44px matches the mockup. On phones with a home indicator, leave room for the privacy link
+     above the indicator zone instead of stacking both margins. */
+  padding: 0 27px max(44px, calc(var(--safe-bottom) + 34px));
+}
+
+/* Quiet link tucked into the bottom margin, so the mockup layout above it doesn't move. */
+.privacyLink {
+  position: absolute;
+  left: 50%;
+  bottom: max(12px, calc(var(--safe-bottom) + 6px));
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--text-muted);
+  text-decoration: none;
+  opacity: 0.75;
+}
+
+.privacyLink:hover,
+.privacyLink:focus-visible {
+  color: var(--bone);
+  opacity: 1;
 }
 
 .notice {
@@ -104,6 +125,11 @@
     margin-top: 12px;
     font-size: 15px;
     line-height: 19px;
+  }
+
+  /* No room in the compact layout; the privacy link stays reachable from the history drawer. */
+  .privacyLink {
+    display: none;
   }
 
   .bottom {
